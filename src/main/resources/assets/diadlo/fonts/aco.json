@@ -1,0 +1,57 @@
+{
+  "atlas": {
+    "type": "mtsdf",
+    "distanceRange": 8.0,
+    "distanceRangeMiddle": 0,
+    "size": 512,
+    "width": 512,
+    "height": 512,
+    "yOrigin": "bottom"
+  },
+  "metrics": {
+    "emSize": 1.0,
+    "lineHeight": 1.0,
+    "ascender": 0.85,
+    "descender": -0.15,
+    "underlineY": -0.1,
+    "underlineThickness": 0.05
+  },
+  "glyphs": [
+    {
+      "unicode": 32,
+      "advance": 1.0
+    },
+    {
+      "unicode": 65,
+      "advance": 1.0,
+      "planeBounds": {
+        "left": 0.0,
+        "bottom": -0.15,
+        "right": 1.0,
+        "top": 0.85
+      },
+      "atlasBounds": {
+        "left": 0.0,
+        "bottom": 256.0,
+        "right": 256.0,
+        "top": 512.0
+      }
+    },
+    {
+      "unicode": 66,
+      "advance": 1.0,
+      "planeBounds": {
+        "left": 0.0,
+        "bottom": -0.15,
+        "right": 1.0,
+        "top": 0.85
+      },
+      "atlasBounds": {
+        "left": 256.0,
+        "bottom": 256.0,
+        "right": 512.0,
+        "top": 512.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+package diadlo.event.render;
+
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Hand;
+
+import diadlo.event.Event;
+
+public class HandAnimationEvent extends Event {
+    private MatrixStack matrices;
+    private Hand hand;
+    private float swingProgress;
+
+    public HandAnimationEvent(MatrixStack matrices, Hand hand, float swingProgress) {
+        this.matrices = matrices;
+        this.hand = hand;
+        this.swingProgress = swingProgress;
+    }
+
+    public MatrixStack getMatrices() {
+        return this.matrices;
+    }
+
+    public Hand getHand() {
+        return this.hand;
+    }
+
+    public float getSwingProgress() {
+        return this.swingProgress;
+    }
+
+    public void setMatrices(MatrixStack matrices) {
+        this.matrices = matrices;
+    }
+
+    public void setHand(Hand hand) {
+        this.hand = hand;
+    }
+
+    public void setSwingProgress(float swingProgress) {
+        this.swingProgress = swingProgress;
+    }
+}

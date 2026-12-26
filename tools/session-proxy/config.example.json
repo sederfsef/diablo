@@ -1,0 +1,8 @@
+{
+  "host": "YOUR_SERVER_HOST",
+  "port": 25565,
+  "username": "YOUR_MICROSOFT_ACCOUNT",
+  "auth": "microsoft",
+  "primaryPort": 25566,
+  "standbyPort": 25567
+}

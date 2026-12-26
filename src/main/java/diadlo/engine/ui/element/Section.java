@@ -1,0 +1,66 @@
+package diadlo.engine.ui.element;
+
+import net.minecraft.client.gui.DrawContext;
+
+import org.joml.Vector4f;
+
+import diadlo.engine.render.AnimationUtil;
+
+public class Section {
+    private final AnimationUtil a = new AnimationUtil();
+    private final String b;
+    private final String c;
+
+    public AnimationUtil a() {
+        return this.a;
+    }
+
+    public String b() {
+        return this.b;
+    }
+
+    public String c() {
+        return this.c;
+    }
+
+    protected Section(String icon, String name) {
+        this.b = icon;
+        this.c = name;
+    }
+
+    public void a(
+            DrawContext context,
+            Vector4f content,
+            int mouseX,
+            int mouseY,
+            float scroll,
+            float delta) {}
+
+    public float a(Vector4f content) {
+        return 0.0F;
+    }
+
+    public boolean a(double mouseX, double mouseY, int button) {
+        return false;
+    }
+
+    public boolean b(double mouseX, double mouseY, int button) {
+        return false;
+    }
+
+    public boolean a(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+        return false;
+    }
+
+    public boolean a(double mouseX, double mouseY, double amount) {
+        return false;
+    }
+
+    public boolean a(int keyCode, int scanCode, int modifiers) {
+        return false;
+    }
+
+    public boolean a(char chr, int modifiers) {
+        return false;
+    }
+}

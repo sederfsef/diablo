@@ -1,0 +1,11 @@
+{
+  "vertex": "diadlo:pipeline/jump_circle",
+  "fragment": "diadlo:pipeline/world/jump/jump_circle",
+  "samplers": [
+    { "name": "SceneSampler" },
+    { "name": "DepthSampler" }
+  ],
+  "uniforms": [
+    { "name": "JumpCircleData", "type": "uniform_buffer", "count": 1 }
+  ]
+}

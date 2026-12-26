@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "platform.inject",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "accessors.BossBarHudAccessor",
+    "accessors.HandledScreenAccessor",
+    "accessors.ItemCooldownEntryAccessor",
+    "accessors.ItemCooldownManagerAccessor",
+    "accessors.SlotAccessor",
+    "invokers.ClientPlayerInteractionManagerInvoker",
+    "invokers.GameRendererInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

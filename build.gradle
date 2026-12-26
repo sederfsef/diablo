@@ -1,0 +1,50 @@
+plugins { id 'fabric-loom' version '1.18.4' }
+version='1.0.0'
+group='diadlo'
+base { archivesName='Diadlo-client' }
+repositories { mavenCentral(); maven { url='https://maven.fabricmc.net/' } }
+dependencies {
+ minecraft 'com.mojang:minecraft:1.21.11'
+ mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+ modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+ modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+ modImplementation files('libs/geckolib-fabric-1.21.11-5.4.2.jar')
+ implementation fileTree(dir:'libs',include:['*.jar'],exclude:['geckolib-*.jar','mixinextras-*.jar','*-natives-*.jar'])
+ runtimeOnly fileTree(dir:'libs',include:['*-natives-windows.jar'])
+}
+loom { accessWidenerPath=file('src/main/resources/diadlo.accesswidener') }
+java { toolchain.languageVersion=JavaLanguageVersion.of(25); withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=21; options.compilerArgs += ['-Xmaxerrs','2000'] }
+jar { from('libs') { include '*.jar'; into 'META-INF/jars' } }
+tasks.named('sourcesJar') { exclude 'META-INF/jars/**'; exclude 'session-runtime/**' }
+
+sourceSets { verification { compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath; runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath } }
+tasks.register('recoverySmoke', JavaExec) { dependsOn verificationClasses; classpath=sourceSets.verification.runtimeClasspath; mainClass='recovery.RecoverySmoke' }
+check.dependsOn recoverySmoke
+
+// Build the embedded service from its editable source before packaging resources.
+tasks.register('bundleSessionRuntime', Exec) {
+ workingDir projectDir
+ commandLine 'python', 'tools/session-proxy/package-runtime.py', '--node', 'tools/session-proxy/node.exe'
+ inputs.files(fileTree('tools/session-proxy') {
+  include '*.js', 'package*.json', '*.py', 'node.exe', 'NODE-LICENSE.txt', 'protocol-patches/**'
+ })
+ outputs.files('src/main/resources/session-runtime/windows-x64.zip', 'src/main/resources/session-runtime/windows-x64.sha256')
+}
+processResources.dependsOn bundleSessionRuntime
+
+tasks.named('sourcesJar') {
+ from('tools/session-proxy') {
+  into 'session-proxy'
+  include '*.js', '*.py', '*.java', 'package*.json', '*.md', 'NODE-LICENSE.txt', 'protocol-patches/**'
+ }
+ from('SESSION-SOURCE.md')
+}
+tasks.register('sessionProxyRegression', Exec) {
+ workingDir file('tools/session-proxy')
+ commandLine file('tools/session-proxy/node.exe').absolutePath, '--test',
+  'session.test.js', 'integrated-process.test.js', 'world-switch.test.js', 'regression.test.js'
+}
+check.dependsOn sessionProxyRegression
+
+loom { runs { client { vmArg "-Ddiadlo.dataDir=" + file("run/ui-overhaul-data").absolutePath } } }

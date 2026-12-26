@@ -1,0 +1,41 @@
+package diadlo.event.render;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Arm;
+import net.minecraft.util.Hand;
+
+import diadlo.event.Event;
+
+@Environment(EnvType.CLIENT)
+public class RenderItemEvent extends Event {
+    private static final MinecraftClient mc = MinecraftClient.getInstance();
+    private final MatrixStack matrix;
+    private final Hand hand;
+
+    public RenderItemEvent(MatrixStack matrix, Hand hand) {
+        this.matrix = matrix;
+        this.hand = hand;
+    }
+
+    public MatrixStack getMatrix() {
+        return this.matrix;
+    }
+
+    public Hand getHand() {
+        return this.hand;
+    }
+
+    public boolean isRightHand() {
+        if (mc != null && mc.player != null) {
+            Arm mainArm = mc.player.getMainArm();
+            boolean isMainHandRight = mainArm == Arm.RIGHT && this.hand == Hand.MAIN_HAND;
+            boolean isOffHandRight = mainArm == Arm.LEFT && this.hand == Hand.OFF_HAND;
+            return isMainHandRight || isOffHandRight;
+        } else {
+            return this.hand == Hand.MAIN_HAND;
+        }
+    }
+}

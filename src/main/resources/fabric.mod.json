@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "diadlo",
+  "version": "1.0.0",
+  "name": "Diadlo client",
+  "description": "Diadlo client for Minecraft 1.21.11",
+  "authors": [
+    "Diadlo client Team"
+  ],
+  "contact": {
+    "homepage": "",
+    "issues": ""
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "diadlo.Diadlo"
+    ]
+  },
+  "mixins": [
+    "diadlo.mixins.json",
+    "delta-accessors.mixins.json"
+  ],
+  "accessWidener": "diadlo.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "*",
+    "fabric-api": "*"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/catboost-prediction-1.2.2.jar"
+    },
+    {
+      "file": "META-INF/jars/geckolib-fabric-1.21.11-5.4.2.jar"
+    },
+    {
+      "file": "META-INF/jars/luaj-jse-3.0.1.jar"
+    },
+    {
+      "file": "META-INF/jars/lwjgl-harfbuzz-3.3.3-natives-linux.jar"
+    },
+    {
+      "file": "META-INF/jars/lwjgl-harfbuzz-3.3.3-natives-macos.jar"
+    },
+    {
+      "file": "META-INF/jars/lwjgl-harfbuzz-3.3.3-natives-windows.jar"
+    },
+    {
+      "file": "META-INF/jars/lwjgl-harfbuzz-3.3.3.jar"
+    },
+    {
+      "file": "META-INF/jars/mixinextras-fabric-0.4.1.jar"
+    },
+    {
+      "file": "META-INF/jars/smile-base-3.0.2.jar"
+    },
+    {
+      "file": "META-INF/jars/smile-core-3.0.2.jar"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "kolokolnia_kill": {
+    "sounds": [
+      "diadlo:kolokolnia_kill"
+    ]
+  },
+  "moan1": {
+    "sounds": [
+      "diadlo:moan1"
+    ]
+  },
+  "moan2": {
+    "sounds": [
+      "diadlo:moan2"
+    ]
+  },
+  "moan3": {
+    "sounds": [
+      "diadlo:moan3"
+    ]
+  },
+  "moan4": {
+    "sounds": [
+      "diadlo:moan4"
+    ]
+  },
+  "module_disable": {
+    "sounds": [
+      "diadlo:module_disable"
+    ]
+  },
+  "module_enable": {
+    "sounds": [
+      "diadlo:module_enable"
+    ]
+  },
+  "off": {
+    "sounds": [
+      "diadlo:off"
+    ]
+  },
+  "on": {
+    "sounds": [
+      "diadlo:on"
+    ]
+  },
+  "crime": {
+    "sounds": [
+      "diadlo:crime"
+    ]
+  },
+  "metallic": {
+    "sounds": [
+      "diadlo:metallic"
+    ]
+  },
+  "bell": {
+    "sounds": [
+      "diadlo:bell"
+    ]
+  },
+  "krit": {
+    "sounds": [
+      "diadlo:krit"
+    ]
+  },
+  "hit1": {
+    "sounds": [
+      "diadlo:hit1"
+    ]
+  },
+  "hit2": {
+    "sounds": [
+      "diadlo:hit2"
+    ]
+  },
+  "kill1": {
+    "sounds": [
+      "diadlo:kill1"
+    ]
+  },
+  "kill2": {
+    "sounds": [
+      "diadlo:kill2"
+    ]
+  },
+  "kill3": {
+    "sounds": [
+      "diadlo:kill3"
+    ]
+  },
+  "kill4": {
+    "sounds": [
+      "diadlo:kill4"
+    ]
+  },
+  "kill5": {
+    "sounds": [
+      "diadlo:kill5"
+    ]
+  },
+  "kill6": {
+    "sounds": [
+      "diadlo:kill6"
+    ]
+  },
+  "totem_pop_enemy": {
+    "sounds": [
+      "diadlo:totem_pop_enemy"
+    ]
+  },
+  "totem_pop_self": {
+    "sounds": [
+      "diadlo:totem_pop_self"
+    ]
+  },
+  "frag_effect_echo_main": {
+    "sounds": [
+      "diadlo:charmsfxpack/echocharmmain"
+    ]
+  },
+  "frag_effect_knock_main": {
+    "sounds": [
+      "diadlo:charmsfxpack/knockcharmmain"
+    ]
+  },
+  "frag_effect_pulse": {
+    "sounds": [
+      "diadlo:charmsfxpack/pulsecharmdistant0",
+      "diadlo:charmsfxpack/pulsecharmdistant1",
+      "diadlo:charmsfxpack/pulsecharmdistant2",
+      "diadlo:charmsfxpack/pulsecharmdistant3",
+      "diadlo:charmsfxpack/pulsecharmdistant4"
+    ]
+  },
+  "frag_effect_sparks_collision": {
+    "sounds": [
+      "diadlo:charmsfxpack/sparkscollisionneared"
+    ]
+  },
+  "welcome": {
+    "sounds": [
+      "diadlo:welcome"
+    ]
+  },
+  "slider": {
+    "sounds": [
+      "diadlo:slider"
+    ]
+  },
+  "horror": {
+    "sounds": [
+      "diadlo:horror"
+    ]
+  }
+}

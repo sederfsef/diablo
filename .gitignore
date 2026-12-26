@@ -1,0 +1,11 @@
+.gradle/
+build/
+run/
+work/
+logs/
+tools/session-proxy/node_modules/
+src/main/resources/session-runtime/
+
+*.log
+*.err
+*.class
